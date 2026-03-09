@@ -1,0 +1,48 @@
+<idea-plugin>
+    <id>com.nova.ai.diff.explainer</id>
+    <name>AI Diff Explainer</name>
+    <idea-version since-build="232"/>
+    <icon>pluginIcon.svg</icon>
+    <version>1.0.0</version>
+    <vendor>Nova Dev</vendor>
+
+    <description>
+        AI-powered Git Diff explanation directly inside JetBrains IDE.
+
+        Features:
+        • Explain Git diff with AI
+        • Summary of code changes
+        • Risk analysis for potential issues
+        • Bring your own API key (OpenAI / Claude / compatible APIs)
+
+        Works inside the built-in Git Diff viewer.
+    </description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <actions>
+        <action id="com.example.diffexplainer.ExplainDiffAction"
+                class="com.example.diffexplainer.ExplainDiffAction"
+                text="Explain Diff"
+                description="Use AI to explain the current diff">
+            <add-to-group group-id="Diff.ViewerToolbar" anchor="last"/>
+            <add-to-group group-id="Diff.ViewerPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Diff Explainer"
+                    factoryClass="com.example.diffexplainer.DiffExplainerToolWindowFactory"
+                    anchor="right"
+                    canCloseContents="false"/>
+
+        <applicationService
+                serviceImplementation="com.example.diffexplainer.settings.DiffExplainerSettings"/>
+
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.example.diffexplainer.settings.DiffExplainerConfigurable"
+                id="com.example.diffexplainer.settings.DiffExplainerConfigurable"
+                displayName="Diff Explainer"/>
+    </extensions>
+</idea-plugin>
