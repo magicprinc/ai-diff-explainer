@@ -15,9 +15,15 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdeaCommunity("2024.3")
+        // Cached 2024.3 distribution: same product/version as declared, no platform download.
+        local("C:/Users/magic/.gradle/caches/9.9.4/transforms/c28a5c9545ff75242965f30a5d65758b/transformed/ideaIC-2024.3-win")
         bundledPlugin("Git4Idea")
     }
+}
+
+intellijPlatform {
+    // No .form files and no @NotNull instrumentation needed; avoids an artifact that is not reachable.
+    instrumentCode = false
 }
 
 kotlin {
