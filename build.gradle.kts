@@ -6,6 +6,12 @@ plugins {
 group = "com.example"
 version = "1.0.0"
 
+val localIdePath = providers.gradleProperty("localIdePath").orNull
+val skipIdeInstrumentation = providers.gradleProperty("skipIdeInstrumentation").orNull == "true"
+require(!skipIdeInstrumentation || !localIdePath.isNullOrBlank()) {
+    "skipIdeInstrumentation requires a local IDE (-PlocalIdePath)."
+}
+
 repositories {
     mavenCentral()
     intellijPlatform {
@@ -15,15 +21,17 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        // Cached 2024.3 distribution: same product/version as declared, no platform download.
-        local("C:/Users/magic/.gradle/caches/9.9.4/transforms/c28a5c9545ff75242965f30a5d65758b/transformed/ideaIC-2024.3-win")
+        if (localIdePath == null) {
+            intellijIdeaCommunity("2024.3")
+        } else {
+            local(localIdePath)
+        }
         bundledPlugin("Git4Idea")
     }
 }
 
 intellijPlatform {
-    // No .form files and no @NotNull instrumentation needed; avoids an artifact that is not reachable.
-    instrumentCode = false
+    instrumentCode = !skipIdeInstrumentation
 }
 
 kotlin {
